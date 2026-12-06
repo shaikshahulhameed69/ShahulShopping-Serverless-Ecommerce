@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Verify Email | ShahulHameedShopping</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Inter, sans-serif;
+            background: #f2f4f7;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .verify-container {
+            background: white;
+            width: 100%;
+            max-width: 430px;
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 25px;
+            font-weight: 800;
+            color: #101828;
+        }
+
+        .logo span {
+            color: #175cd3;
+        }
+
+        h2 {
+            text-align: center;
+            margin: 22px 0 10px;
+            color: #101828;
+        }
+
+        .description {
+            text-align: center;
+            color: #667085;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .email-display {
+            text-align: center;
+            color: #175cd3;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            overflow-wrap: anywhere;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #d0d5dd;
+            border-radius: 7px;
+            font-size: 17px;
+            letter-spacing: 4px;
+            text-align: center;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #175cd3;
+            box-shadow: 0 0 0 3px rgba(23, 92, 211, .12);
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 14px;
+            background: #175cd3;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .message {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 14px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #175cd3;
+            font-weight: 700;
+            text-decoration: none;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="verify-container">
+
+        <div class="logo">
+            ShahulHameed<span>Shopping</span>
+        </div>
+
+        <h2>Verify Your Email</h2>
+
+        <p class="description">
+            We sent a verification code to your email address.
+            Enter the code below to activate your account.
+        </p>
+
+        <p class="email-display" id="emailDisplay"></p>
+
+        <form id="verifyForm">
+
+            <label for="verificationCode">
+                Verification Code
+            </label>
+
+            <input
+                type="text"
+                id="verificationCode"
+                placeholder="Enter code"
+                autocomplete="one-time-code"
+                inputmode="numeric"
+                required>
+
+            <button type="submit" id="verifyButton">
+                Verify Email
+            </button>
+
+        </form>
+
+        <p class="message" id="message" role="status" aria-live="polite"></p>
+
+        <div class="login-link">
+            Already verified?
+            <a href="login.html">Login Here</a>
+        </div>
+
+    </div>
+
+    <!-- AMAZON COGNITO SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/amazon-cognito-identity-js@6.3.15/dist/amazon-cognito-identity.min.js"></script>
+
+    <!-- COGNITO AUTHENTICATION -->
+    <script src="auth.js?v=3"></script>
+
+    <script>
+
+        // GET EMAIL FROM URL AND SIGNUP SESSION
+
+        const params = new URLSearchParams(window.location.search);
+
+        const urlEmail = params.get("email");
+
+        const savedEmail = sessionStorage.getItem("signupEmail");
+
+        const email = (
+            urlEmail || savedEmail || ""
+        ).trim().toLowerCase();
+
+
+        // PAGE ELEMENTS
+
+        const verifyForm = document.getElementById("verifyForm");
+
+        const message = document.getElementById("message");
+
+        const verifyButton = document.getElementById("verifyButton");
+
+        const emailDisplay = document.getElementById("emailDisplay");
+
+
+        // DISPLAY EMAIL
+
+        if (email) {
+            emailDisplay.textContent = email;
+        }
+
+
+        // CHECK SIGNUP SESSION
+
+        if (!email || !savedEmail || email !== savedEmail.trim().toLowerCase()) {
+
+            message.style.color = "#b42318";
+
+            message.textContent =
+                "Signup session is missing. Please create your account again.";
+
+            verifyButton.disabled = true;
+
+        }
+
+
+        // VERIFY EMAIL WITH AMAZON COGNITO
+
+        verifyForm.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            if (verifyButton.disabled) {
+                return;
+            }
+
+            const code = document
+                .getElementById("verificationCode")
+                .value.trim();
+
+            if (!code) {
+
+                message.style.color = "#b42318";
+
+                message.textContent =
+                    "Please enter your verification code.";
+
+                return;
+            }
+
+            message.style.color = "#667085";
+
+            message.textContent = "Verifying your email...";
+
+            verifyButton.disabled = true;
+
+            verifyButton.textContent = "Verifying...";
+
+            try {
+
+                if (!window.ShahulAuth) {
+                    throw new Error(
+                        "Authentication service not loaded. Please refresh the page."
+                    );
+                }
+
+                await window.ShahulAuth.verifyCustomerEmail(
+                    email,
+                    code
+                );
+
+                message.style.color = "green";
+
+                message.textContent =
+                    "Email verified successfully! Redirecting to login...";
+
+                // REMOVE SIGNUP SESSION AFTER SUCCESSFUL VERIFICATION
+
+                sessionStorage.removeItem("signupEmail");
+
+                setTimeout(function() {
+
+                    window.location.href = "login.html";
+
+                }, 1500);
+
+            } catch(error) {
+
+                console.error("Cognito Verification Error:", error);
+
+                message.style.color = "#b42318";
+
+                message.textContent =
+                    error.message || "Email verification failed. Please try again.";
+
+                verifyButton.disabled = false;
+
+                verifyButton.textContent = "Verify Email";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
