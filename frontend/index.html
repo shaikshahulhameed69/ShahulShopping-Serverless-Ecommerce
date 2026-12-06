@@ -1,0 +1,713 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Shop 16 electronics products and 16 fresh vegetables at ShahulHameedShopping.">
+
+    <meta name="theme-color" content="#101828">
+
+    <meta name="keywords"
+        content="ShahulHameedShopping, online shopping, smartphones, laptops, electronics, vegetables">
+
+    <meta name="author" content="ShahulHameedShopping">
+
+    <title>ShahulHameedShopping | Electronics & Fresh Vegetables</title>
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css?v=4">
+
+    <!-- AUTH HEADER STYLES -->
+    <style>
+        .auth-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .auth-button {
+            display: inline-block;
+            padding: 9px 15px;
+            border: 1px solid #d0d5dd;
+            border-radius: 7px;
+            color: #101828;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            background: white;
+        }
+
+        .auth-button.signup {
+            background: #175cd3;
+            color: white;
+            border-color: #175cd3;
+        }
+
+        .auth-button.logout {
+            background: #b42318;
+            color: white;
+            border-color: #b42318;
+        }
+
+        .customer-email {
+            font-size: 13px;
+            font-weight: 600;
+            color: #175cd3;
+            overflow-wrap: anywhere;
+        }
+
+        .auth-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="announcement-bar">
+        <p>
+            🚀 Welcome to ShahulHameedShopping –
+            Discover amazing deals on electronics and fresh vegetables!
+        </p>
+    </div>
+
+    <!-- HEADER -->
+    <header class="main-header">
+
+        <div class="container header-content">
+
+            <a href="#home" class="logo">
+                <span class="logo-icon">S</span>
+                <span>
+                    ShahulHameed<span class="logo-highlight">Shopping</span>
+                </span>
+            </a>
+
+            <!-- SEARCH -->
+            <form class="search-box" id="searchForm">
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search smartphones, laptops, vegetables..."
+                    aria-label="Search products">
+
+                <button type="submit" id="searchButton">
+                    🔍 Search
+                </button>
+
+            </form>
+
+            <!-- HEADER ACTIONS -->
+            <div class="header-actions">
+
+                <button class="header-button" id="wishlistButton">
+                    ♡ <span>Wishlist</span>
+                </button>
+
+                <button class="header-button cart-button" id="cartButton">
+                    🛒 <span>Cart</span>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+
+            </div>
+
+            <!-- COGNITO AUTHENTICATION ACTIONS -->
+            <div class="auth-actions" id="authActions">
+
+                <a href="login.html" class="auth-button" id="loginLink">
+                    Login
+                </a>
+
+                <a href="signup.html" class="auth-button signup" id="signupLink">
+                    Sign Up
+                </a>
+
+                <span
+                    class="customer-email"
+                    id="customerEmail"
+                    hidden>
+                </span>
+
+                <button
+                    type="button"
+                    class="auth-button logout"
+                    id="logoutButton"
+                    hidden>
+                    Logout
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav class="navigation">
+
+        <div class="container nav-content">
+
+            <a href="#home">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="#products">Products</a>
+            <a href="#deals">Today's Deals</a>
+            <a href="#about">About Us</a>
+            <a href="#contact">Contact</a>
+
+        </div>
+
+    </nav>
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero-section" id="home">
+
+            <div class="container hero-content">
+
+                <div class="hero-text">
+
+                    <span class="hero-label">
+                        NEW COLLECTION 2026
+                    </span>
+
+                    <h1>
+                        Upgrade Your Life
+                        With <span>Smart Technology</span>
+                    </h1>
+
+                    <p>
+                        Discover the latest smartphones, laptops,
+                        headphones, electronic accessories and fresh
+                        vegetables at amazing prices.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <a href="#products" class="primary-button">
+                            Shop Now →
+                        </a>
+
+                        <a href="#categories" class="secondary-button">
+                            Explore Categories
+                        </a>
+
+                    </div>
+
+                    <div class="hero-features">
+                        <span>✓ Quality Products</span>
+                        <span>✓ Secure Shopping</span>
+                        <span>✓ Great Deals</span>
+                    </div>
+
+                </div>
+
+                <div class="hero-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=900"
+                        alt="Modern electronics collection">
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SERVICE FEATURES -->
+        <section class="service-section">
+
+            <div class="container service-grid">
+
+                <div class="service-item">
+                    <span>🚚</span>
+                    <div>
+                        <h3>Fast Delivery</h3>
+                        <p>Convenient delivery service</p>
+                    </div>
+                </div>
+
+                <div class="service-item">
+                    <span>🔒</span>
+                    <div>
+                        <h3>Secure Shopping</h3>
+                        <p>Shop with confidence</p>
+                    </div>
+                </div>
+
+                <div class="service-item">
+                    <span>⭐</span>
+                    <div>
+                        <h3>Quality Products</h3>
+                        <p>Carefully selected products</p>
+                    </div>
+                </div>
+
+                <div class="service-item">
+                    <span>💬</span>
+                    <div>
+                        <h3>Customer Support</h3>
+                        <p>We're here to help</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CATEGORIES -->
+        <section class="categories-section" id="categories">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-label">
+                            EXPLORE OUR STORE
+                        </span>
+
+                        <h2>Shop By Category</h2>
+
+                        <p>
+                            Find your favorite electronics and fresh vegetables.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="category-grid">
+
+                    <button class="category-card" data-category="smartphones">
+                        <img
+                            src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400"
+                            alt="Smartphones">
+                        <h3>Smartphones</h3>
+                        <span>Explore Products →</span>
+                    </button>
+
+                    <button class="category-card" data-category="laptops">
+                        <img
+                            src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400"
+                            alt="Laptops">
+                        <h3>Laptops</h3>
+                        <span>Explore Products →</span>
+                    </button>
+
+                    <button class="category-card" data-category="headphones">
+                        <img
+                            src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400"
+                            alt="Headphones">
+                        <h3>Headphones</h3>
+                        <span>Explore Products →</span>
+                    </button>
+
+                    <button class="category-card" data-category="accessories">
+                        <img
+                            src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400"
+                            alt="Electronic accessories">
+                        <h3>Accessories</h3>
+                        <span>Explore Products →</span>
+                    </button>
+
+                    <button class="category-card" data-category="vegetables">
+                        <img
+                            src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400"
+                            alt="Fresh vegetables">
+                        <h3>Fresh Vegetables</h3>
+                        <span>Explore Products →</span>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SPECIAL OFFER -->
+        <section class="offer-section" id="deals">
+
+            <div class="container offer-content">
+
+                <div>
+                    <span class="offer-label">
+                        SPECIAL COLLECTION
+                    </span>
+
+                    <h2>
+                        Technology That Makes Life Better
+                    </h2>
+
+                    <p>
+                        Discover exciting products and exclusive shopping deals.
+                    </p>
+
+                    <a href="#products" class="offer-button">
+                        Explore Deals →
+                    </a>
+                </div>
+
+                <div class="offer-emoji">
+                    🎧 📱 💻 🥦 🥕
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PRODUCTS -->
+        <section class="products-section" id="products">
+
+            <div class="container">
+
+                <div class="section-heading product-heading">
+
+                    <div>
+                        <span class="section-label">
+                            OUR COLLECTION
+                        </span>
+
+                        <h2>Featured Products</h2>
+
+                        <p>
+                            Explore 32 products from our electronics
+                            and vegetables collections.
+                        </p>
+                    </div>
+
+                    <select id="sortProducts" aria-label="Sort products">
+
+                        <option value="default">Sort By: Default</option>
+                        <option value="low">Price: Low to High</option>
+                        <option value="high">Price: High to Low</option>
+                        <option value="rating">Top Rated</option>
+
+                    </select>
+
+                </div>
+
+                <!-- CATEGORY FILTERS -->
+                <div class="filter-buttons" id="filterButtons">
+
+                    <button class="filter-button active" data-category="all">
+                        All Products
+                    </button>
+
+                    <button class="filter-button" data-category="smartphones">
+                        Smartphones
+                    </button>
+
+                    <button class="filter-button" data-category="laptops">
+                        Laptops
+                    </button>
+
+                    <button class="filter-button" data-category="headphones">
+                        Headphones
+                    </button>
+
+                    <button class="filter-button" data-category="accessories">
+                        Accessories
+                    </button>
+
+                    <button class="filter-button" data-category="vegetables">
+                        Vegetables
+                    </button>
+
+                </div>
+
+                <!-- PRODUCTS FROM LAMBDA -->
+                <div class="products-grid" id="productList">
+
+                    <p class="loading-message">
+                        Loading products from AWS...
+                    </p>
+
+                </div>
+
+                <p class="empty-message" id="emptyMessage" hidden>
+                    No products found. Try another search.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- NEWSLETTER -->
+        <section class="newsletter-section">
+
+            <div class="container newsletter-content">
+
+                <div>
+                    <span class="section-label">STAY CONNECTED</span>
+
+                    <h2>Get Updates & Special Offers</h2>
+
+                    <p>
+                        Subscribe to hear about our latest products and deals.
+                    </p>
+                </div>
+
+                <form id="newsletterForm" class="newsletter-form">
+
+                    <input
+                        type="email"
+                        id="newsletterEmail"
+                        placeholder="Enter your email address"
+                        aria-label="Email address"
+                        required>
+
+                    <button type="submit">
+                        Subscribe
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <!-- ABOUT -->
+        <section class="about-section" id="about">
+
+            <div class="container">
+
+                <span class="section-label">ABOUT OUR STORE</span>
+
+                <h2>Welcome to ShahulHameedShopping</h2>
+
+                <p>
+                    ShahulHameedShopping is a modern online shopping platform
+                    created to make shopping simple and convenient.
+
+                    Explore smartphones, laptops, headphones,
+                    electronic accessories and fresh vegetables
+                    through one easy-to-use shopping experience.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- SHOPPING CART DRAWER -->
+    <div class="cart-overlay" id="cartOverlay" hidden>
+
+        <aside
+            class="cart-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cartTitle">
+
+            <div class="cart-header">
+
+                <h2 id="cartTitle">Your Shopping Cart</h2>
+
+                <button id="closeCartButton" aria-label="Close cart">
+                    ✕
+                </button>
+
+            </div>
+
+            <div class="cart-items" id="cartItems">
+                <p>Your cart is empty.</p>
+            </div>
+
+            <div class="cart-footer">
+
+                <div class="cart-total">
+                    <span>Total Amount</span>
+
+                    <strong>
+                        ₹<span id="cartTotal">0</span>
+                    </strong>
+                </div>
+
+                <button id="checkoutButton" class="checkout-button">
+                    Proceed to Checkout
+                </button>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="main-footer" id="contact">
+
+        <div class="container footer-grid">
+
+            <div class="footer-brand">
+
+                <a href="#home" class="logo">
+                    <span class="logo-icon">S</span>
+
+                    <span>
+                        ShahulHameed<span class="logo-highlight">Shopping</span>
+                    </span>
+                </a>
+
+                <p>
+                    Your destination for modern electronics,
+                    fresh vegetables and a better shopping experience.
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <h3>Quick Links</h3>
+
+                <a href="#home">Home</a>
+                <a href="#categories">Categories</a>
+                <a href="#products">Products</a>
+                <a href="#about">About Us</a>
+
+            </div>
+
+            <div class="footer-links">
+
+                <h3>Customer Service</h3>
+
+                <a href="#contact">Contact Us</a>
+                <a href="#contact">Help Center</a>
+                <a href="#contact">Privacy Policy</a>
+                <a href="#contact">Terms & Conditions</a>
+
+            </div>
+
+            <div class="footer-links">
+
+                <h3>Contact</h3>
+
+                <p>📧 support@shahulshopping.com</p>
+                <p>🌐 Online Shopping Platform</p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 ShahulHameedShopping.
+                All rights reserved.
+                Built with AWS Cloud Technology.
+            </p>
+
+        </div>
+
+    </footer>
+
+    <!-- AMAZON COGNITO JAVASCRIPT LIBRARY -->
+    <script src="https://cdn.jsdelivr.net/npm/amazon-cognito-identity-js@6.3.15/dist/amazon-cognito-identity.min.js"></script>
+
+    <!-- COGNITO AUTHENTICATION -->
+    <script src="auth.js?v=4"></script>
+
+    <!-- HEADER LOGIN STATUS -->
+    <script>
+
+        document.addEventListener("DOMContentLoaded", async function () {
+
+            const loginLink = document.getElementById("loginLink");
+            const signupLink = document.getElementById("signupLink");
+            const customerEmail = document.getElementById("customerEmail");
+            const logoutButton = document.getElementById("logoutButton");
+
+            try {
+
+                if (!window.ShahulAuth) {
+                    throw new Error("Cognito authentication is unavailable.");
+                }
+
+                const customer =
+                    await window.ShahulAuth.getLoggedInCustomer();
+
+                if (customer) {
+
+                    loginLink.hidden = true;
+                    signupLink.hidden = true;
+
+                    customerEmail.hidden = false;
+
+                    customerEmail.textContent =
+                        "Welcome, " + (customer.name || customer.email);
+
+                    logoutButton.hidden = false;
+
+                } else {
+
+                    loginLink.hidden = false;
+                    signupLink.hidden = false;
+
+                    customerEmail.hidden = true;
+                    logoutButton.hidden = true;
+
+                }
+
+            } catch (error) {
+
+                console.error("Authentication status error:", error);
+
+                loginLink.hidden = false;
+                signupLink.hidden = false;
+
+                customerEmail.hidden = true;
+                logoutButton.hidden = true;
+
+            }
+
+
+            // CUSTOMER LOGOUT
+
+            logoutButton.addEventListener("click", function () {
+
+                try {
+
+                    if (window.ShahulAuth) {
+
+                        window.ShahulAuth.logoutCustomer();
+
+                        window.location.href = "index.html";
+
+                    }
+
+                } catch (error) {
+
+                    console.error("Logout error:", error);
+
+                    alert("Unable to logout. Please try again.");
+
+                }
+
+            });
+
+        });
+
+    </script>
+
+    <!-- UPDATED SHOPPING JAVASCRIPT -->
+    <script src="script.js?v=6"></script>
+
+</body>
+</html>
